@@ -1,10 +1,10 @@
 # Lemon New Tab Privacy Policy
 
-> Last updated: 2026-05-04
+> Last updated: 2026-10-02
 
 This Privacy Policy applies to the browser extension **Lemon New Tab** and its related public source code repository.
 
-This extension is designed to run in a **local-first** manner. Some online features are **enabled by default or available by default**, including search suggestions, Jinrishici content, and third-party favicon lookup. Other online features usually require your own action or configuration, such as online wallpapers, some third-party content sources, or browser account sync. Regardless of whether such features are enabled, the extension does not proactively send your data to the developer's own servers. Based on the current source code, the developer **does not operate a dedicated backend that collects extension users' personal data**.
+This extension is designed to run in a **local-first** manner. Some online features are **enabled by default or available by default**, including search suggestions and Jinrishici content. Other online features usually require your own action or configuration, such as online wallpapers or some third-party content sources. Regardless of whether such features are enabled, the extension does not proactively send your data to the developer's own servers. Based on the current source code, the developer **does not operate a dedicated backend that collects extension users' personal data**.
 
 Contact email: <lemon@redlnn.top>
 
@@ -14,16 +14,17 @@ The developer of this extension is the maintainer of this project repository. Fo
 
 For the design, provision, and operation of the extension features, the developer acts as a **data controller** or equivalent personal information handler to the extent the developer actually determines the purposes and means of processing under applicable law.
 
-Browser stores, browser sync infrastructure, third-party APIs, and any online resources you configure yourself may each act as **independent controllers/processors** for their own data practices. Those activities are not directly controlled by the extension developer.
+Browser stores, browser vendors retaining historical sync data, third-party APIs, and any online resources you configure yourself may each act as **independent controllers/processors** for their own data practices. Those activities are not directly controlled by the extension developer.
 
 ## 2. What This Policy Covers
 
-This Policy covers four categories of processing:
+This Policy covers five categories of processing:
 
 1. **Local extension processing**: data stored in browser local storage, session storage, or IndexedDB.
-2. **Browser sync**: data handled by the browser vendor's sync infrastructure when you enable account-based sync.
-3. **Third-party service requests**: requests sent directly from your browser to external services when you enable online features.
-4. **App store distribution**: data that browser stores may process for installation, updates, diagnostics, or analytics.
+2. **Historical sync data retirement**: the current version may read, download, or clear data left in browser sync storage by older versions, but it no longer uploads or applies that data.
+3. **User-selected WebDAV sync**: only after you configure and enable the experimental WebDAV feature does the extension connect directly to the server you specify.
+4. **Third-party service requests**: requests sent directly from your browser to external services when you enable online features.
+5. **App store distribution**: data that browser stores may process for installation, updates, diagnostics, or analytics.
 
 ## 3. What the Extension Itself May Process
 
@@ -32,12 +33,14 @@ This Policy covers four categories of processing:
 The extension store the following data locally on your device:
 
 - extension settings and UI preferences, such as theme, layout, search engine configuration, and background settings;
-- shortcuts, bookmark display settings, and local state related to frequently visited sites;
-- tab title, page URL, hostname, and favicon-related cache processed locally to display shortcuts, frequently visited sites, or related site cards;
+- Quick Links, bookmark display settings, and local state related to frequently visited sites;
+- tab title, page URL, hostname, and favicon-related cache processed locally to display Quick Links, frequently visited sites, or related site cards;
 - search history, if that local feature is enabled;
 - local wallpapers, video wallpapers, cached Bing wallpapers, and related metadata;
-- sync metadata such as device name, device identifier, sync timestamps, and sync version numbers;
-- custom search engine lists, synced settings snapshots, and synced shortcut data.
+- historical sync metadata such as device name, device identifier, sync timestamps, and sync version numbers;
+- custom search engine lists, settings snapshots, and Quick Links data left by older versions.
+- if you enable WebDAV, the connection address, username, random device identifier and name, sync scope, comparison baseline, task state, and sanitized errors; the WebDAV password is stored only in the current browser profile by default, or only for the current browser session if you choose that mode;
+- if you enable client-side encryption, a non-exportable derived key used for background sync. The independent sync encryption password itself is never uploaded, exported, or logged.
 
 This data is generally stored in your browser environment and is controlled by you or your browser. It is not automatically transmitted to the developer.
 
@@ -46,12 +49,15 @@ This data is generally stored in your browser environment and is controlled by y
 According to the extension manifest, the extension may access:
 
 - **bookmarks**: to display, search, or open your browser bookmarks;
+- **optional history permission**: only after you enable and authorize browser history suggestions, to match browsing records locally by title or URL. This feature is off by default; you can uncheck it or revoke the permission in your browser at any time.
 - **topSites / browsing activity related capabilities**: to show frequently visited sites;
-- **storage**: to save settings, cache, and sync state;
+- **storage**: to save settings and cache, and to temporarily detect, download, or clear sync data left by older versions;
 - **tabs / activeTab / scripting** (depending on browser): to interact with tabs, the new tab page, and related pages;
-- **optional host permissions**: when you enable features that need access to website resources, such as fetching favicons or loading online media from arbitrary sites.
+- **optional host and request-inspection permissions**: when you enable features that need network resources, the browser may request access to specific hosts or arbitrary website resources, such as favicons or online media. Only when you test a WebDAV connection does the extension request that server host and the optional `webRequest` permission; the latter is used only to identify and validate WebDAV redirects and does not read response bodies.
 
-These permissions are used to provide local functionality. For example, the extension may read **page titles, page URLs / hostnames, and favicon information** from tabs you visit or currently open in order to display shortcuts, frequently visited sites, or related site cards. Such information is generally processed locally in your browser and does not mean the developer receives that content.
+These permissions are used to provide local functionality. For example, the extension may read **page titles, page URLs / hostnames, and favicon information** from tabs you visit or currently open in order to display Quick Links, frequently visited sites, or related site cards. Such information is generally processed locally in your browser and does not mean the developer receives that content.
+
+Titles, URLs, visit times, and suggestion results accessed by browser history suggestions stay in the current page's memory. They are not written to extension search history, backups, or sync, and are not uploaded to the developer, search suggestion services, or WebDAV servers. Only preferences such as provider selection and suggestion count may be synced; browser permission must be granted separately on each device.
 
 ## 4. What We Do Not Do
 
@@ -61,9 +67,9 @@ Except as otherwise described in this Policy, the extension developer does **not
 - the contents of your bookmarks, browsing history, or search terms;
 - the contents of your local images, videos, or files;
 - copies of page titles, page URLs, site hostnames, or favicon data from your tabs, except where your browser sends the relevant request directly to a third-party service;
-- your extension settings, shortcuts, wallpaper files, or search history.
+- your extension settings, Quick Links, or wallpaper files, **except that content you explicitly select is sent directly to your chosen WebDAV provider when you enable WebDAV sync; it is not sent to the developer's servers**.
 
-If you enable browser sync or third-party online features, relevant data may instead be received and processed by the **browser vendor or the third-party service provider**.
+If the browser vendor still retains sync data left by an older version, or if you enable third-party online features, relevant data may instead be received and processed by the **browser vendor or the third-party service provider**.
 
 ## 5. Data That Browser Stores or Browser Vendors May Collect
 
@@ -111,7 +117,7 @@ Purpose: return suggested search queries while you type.
 Risk notes:
 
 - related search suggestion functionality is enabled by default or available by default;
-- the search text you type is sent directly to the corresponding provider;
+- when the “Search engine suggestions” provider is enabled, your original search input is sent directly to the corresponding service; browser history suggestions do not send browsing records or suggestion results to these services. You can disable this provider separately while keeping local suggestions;
 - those providers may log search keywords, IP addresses, browser/device data, and request logs;
 - using Google, Bing, or other global services may involve **cross-border data transfers**;
 - **Bing-specific note**: in mainland China network environments, `www.bing.com` or related Bing services may be redirected to or associated with `cn.bing.com` or other China-related service endpoints depending on regional policies, network conditions, or provider configuration. As a result, the actual processing location, applicable law, and service operator may vary.
@@ -127,22 +133,20 @@ Risk notes:
 - those requests may expose your IP address, request time, and browser/device characteristics;
 - depending on region, Bing routing, edge nodes, redirect behavior, and processing location may differ and may involve processing inside or outside mainland China.
 
-### 6.5 Third-Party Favicon Services
-
-- Purpose: obtain site icons when the extension does not directly read them from the target website;
-- Endpoints used in the code: `https://favicon.so/` and `https://favicon.im/`
-- Default status: **enabled by default / available by default**;
-
-Risk notes:
-
-- the request includes the hostname of the website whose icon is being fetched;
-- the favicon provider may therefore learn which site icon was requested and may log your IP address, time, and target hostname;
-- server location, retention, and operational practices may change over time and are outside the developer's control.
-
-### 6.6 User-Configured Online Wallpaper / Media URLs
+### 6.5 User-Configured Online Wallpaper / Media URLs
 
 - Purpose: allow you to use any image, video, or API endpoint that you choose;
 - Risk note: once you configure an online resource URL, your browser sends requests directly to that site. The developer cannot review or control that site's privacy practices, security, legality, logging behavior, cross-border transfers, or downstream uses. Only use providers you trust.
+
+### 6.6 User-Selected WebDAV Sync (Experimental)
+
+- Default: **off**. The extension connects only after you provide a server address, username, and password and confirm setup.
+- Purpose: two-way synchronization between your devices of selected settings, Quick Links, custom search engines, UI preferences, and optionally hidden sites, online wallpaper addresses, user-selected icons, and current static image wallpapers.
+- Never uploaded: WebDAV passwords, independent sync encryption passwords, browser permissions, browser bookmarks, browser history and its suggestion results, video wallpapers, Bing/online wallpaper caches, favicon caches, object URLs, or retired browser-sync data.
+- Provider-visible data: even with client-side encryption, a WebDAV provider can generally see your account, connection IP, request time, directory existence, file counts, and transfer sizes.
+- Encryption boundary: client-side encryption is off by default. If enabled when the vault is created, selected content is encrypted before upload using your independent password. The encryption mode and password cannot be changed after creation, and the developer cannot recover a forgotten password.
+- HTTP risk: HTTPS is required by default. Only LAN addresses may use HTTP after explicit acknowledgement; public HTTP is unsupported. LAN HTTP can still expose credentials and unencrypted content to others on the same network. Client content encryption does not protect the WebDAV login or all network metadata.
+- Third-party responsibility: the server is controlled by you or your provider. The developer cannot guarantee its security, availability, data location, logs, backups, deletion propagation, or legal compliance. Prefer HTTPS, an app-specific password, and a provider you trust.
 
 ## 7. Purposes of Processing
 
@@ -150,7 +154,8 @@ The extension, browser vendor, or third parties may process data for purposes su
 
 - providing new tab page functionality;
 - storing your local preferences and cache;
-- syncing settings across devices through your browser account;
+- detecting, downloading, or clearing browser sync data left by older versions;
+- synchronizing selected data to your configured WebDAV server, with conflict detection, version retention, integrity checks, and optional client-side encryption;
 - providing search suggestions, wallpapers, poetry, quotes, and site icons;
 - maintaining service stability, rate limiting, abuse prevention, security, and troubleshooting.
 
@@ -164,9 +169,11 @@ Processing necessary for the extension's core local functionality, such as savin
 
 ### 8.2 Consent
 
-For online features that cause your browser to send requests to third parties, especially the **enabled-by-default or available-by-default** search suggestions, Jinrishici content, and third-party favicon lookup, the extension treats those requests as based on your **consent**. You may withdraw that consent by disabling the relevant feature, switching to a non-network alternative, blocking the relevant domains, clearing related cache, or uninstalling the extension.
+For online features that cause your browser to send requests to third parties, especially the **enabled-by-default or available-by-default** search suggestions and Jinrishici content, the extension treats those requests as based on your **consent**. You may withdraw that consent by disabling the relevant feature, switching to a non-network alternative, blocking the relevant domains, clearing related cache, or uninstalling the extension.
 
 Requests triggered by online wallpaper URLs, media URLs, third-party API endpoints, or other custom online resources that you configure are also treated as based on your consent.
+
+Experimental WebDAV synchronization, local credential storage, and uploading selected content are likewise based on your affirmative choice and consent. You can stop future processing by turning sync off and clearing the local connection. To remove data already held by the provider, use “delete remote data and disconnect” or the provider's own controls.
 
 ### 8.3 Legitimate interests
 
@@ -187,13 +194,17 @@ Data stored locally by the extension is generally retained until one of the foll
 - you clear browser site data, extension storage, or local cache;
 - the browser removes it under its own storage or sync policies.
 
-### 9.2 Browser sync data
+### 9.2 Historical browser sync data
 
-If you enable browser sync, retention is determined by the browser vendor. The developer cannot independently set or remove the vendor's cloud copies. You can usually manage this through your browser account, sync settings, or sync data reset tools.
+The current version no longer provides browser account sync. Data left by older versions may still be retained under the browser vendor's sync policies. The extension temporarily provides detection, download, and cleanup controls, but cannot guarantee when deletion propagates across devices. You can also use your browser account or sync-data management controls.
 
-### 9.3 Third-party logs and caches
+### 9.3 WebDAV synchronization data
 
-For Jinrishici, Hitokoto, Bing, Google, Baidu, favicon services, and any custom online resources you use, retention periods for logs, caches, and access records are determined by those providers. The extension developer usually does not know the exact retention period and cannot delete those records on their behalf.
+WebDAV history keeps at most 10 normal versions and removes data whose server modification time is over 180 days when it is not the current or previous version. Deletion tombstones are retained for up to 180 days. Current static image wallpapers are deduplicated by content hash and only currently used resources are retained. Turning sync off keeps remote data by default. If you choose deletion, the extension only attempts to remove its extension-specific directory with a valid ownership marker; on failure, local connection information is retained so you can retry. Provider backups, trash, logs, or replicas may remain under the provider's own policy, and the extension cannot guarantee immediate or complete erasure.
+
+### 9.4 Third-party logs and caches
+
+For Jinrishici, Hitokoto, Bing, Google, Baidu, and any custom online resources you use, retention periods for logs, caches, and access records are determined by those providers. The extension developer usually does not know the exact retention period and cannot delete those records on their behalf.
 
 ## 10. Cookies and Similar Technologies
 
@@ -216,9 +227,9 @@ The following scenarios may therefore involve cross-border transfer risks:
 
 - using Google search suggestions;
 - using Bing global services or related CDNs / edge nodes;
-- using favicon services hosted outside your region;
 - using online wallpapers, media, or API endpoints hosted abroad;
-- using browser account sync infrastructure.
+- using a WebDAV provider located abroad or relying on cross-border infrastructure;
+- browser vendors processing account sync data left by older versions.
 
 Different jurisdictions provide different levels of personal data protection. Transfer mechanisms that may be used by relevant providers can include, without limitation, Standard Contractual Clauses (SCCs), intra-group transfer rules, statutory certification or assessment mechanisms, data localization arrangements, regional traffic routing, or direct cross-border requests initiated on the basis of your consent. Because the developer does not control those third-party infrastructures, the developer cannot guarantee that any particular mechanism applies to every service or every region.
 
@@ -255,7 +266,8 @@ The developer will make reasonable efforts to respond within the period required
 For this extension specifically:
 
 - because the developer generally **does not hold a server-side copy of your extension content**, practical control over most data remains with you, your browser vendor, or the relevant third-party service;
-- you can exercise much of your control by uninstalling the extension, clearing browser extension storage, disabling online features, deleting local wallpapers and search history, or turning off browser sync;
+- you can exercise much of your control by uninstalling the extension, clearing browser extension storage, disabling online features, deleting local wallpapers and search history, or using the extension's historical cloud-data cleanup control;
+- for WebDAV data, you can change sync scope, export a local backup, keep remote data and disconnect, or delete the extension-specific remote directory after typed confirmation; contact the provider directly for its separate backups or logs;
 - if you have questions about matters within the developer's controllable scope, contact <lemon@redlnn.top>.
 
 ## 13. Children
