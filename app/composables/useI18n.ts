@@ -2,7 +2,8 @@ import type { App } from 'vue'
 
 import i18next, { type InitOptions } from 'i18next'
 import I18NextVue from 'i18next-vue'
-import resources from 'virtual:i18next-loader'
+import en from '../../locales/en/foo.json'
+import zhCN from '../../locales/zh-CN/foo.json'
 
 export const getLang = () => i18next.language
 
@@ -13,7 +14,10 @@ function changeDocument() {
 }
 
 const i18nOptions: InitOptions = {
-  resources,
+  resources: {
+    en: { foo: en },
+    'zh-CN': { foo: zhCN },
+  },
 
   fallbackLng: {
     zh: ['zh-CN'],

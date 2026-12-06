@@ -6,7 +6,6 @@ import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import Markdown from 'unplugin-vue-markdown/vite'
 import { defineConfig, type Plugin } from 'vite'
-import i18nextLoader from 'vite-plugin-i18next-loader'
 import type { ViteSSGOptions } from 'vite-ssg'
 import svgLoader from 'vite-svg-loader'
 
@@ -74,10 +73,6 @@ export default defineConfig({
       include: [/\.vue$/, /\.md$/],
     }),
     tailwindcss(),
-    i18nextLoader({
-      paths: ['./locales'],
-      namespaceResolution: 'basename',
-    }),
     svgLoader(),
     Markdown({
       include: [/\.md$/],
