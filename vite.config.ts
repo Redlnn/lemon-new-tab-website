@@ -98,6 +98,9 @@ export default defineConfig({
     }),
     seoFilesPlugin(),
   ],
+  server: {
+    host: '127.0.0.1',
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./app', import.meta.url)),
