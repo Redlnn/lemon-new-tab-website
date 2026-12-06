@@ -21,14 +21,22 @@ interface HomeFeature {
 
 interface HomeScreenshot {
   label: string
-  src: string
 }
 
 const homeFeatureRows = computed(
   () => t('home.featureRows', { returnObjects: true }) as HomeFeature[],
 )
-const homeScreenshots = computed(
-  () => t('home.screenshots', { returnObjects: true }) as HomeScreenshot[],
+const screenshotSources = [
+  '/preview-home.webp',
+  '/preview-dock.webp',
+  '/preview-search.webp',
+  '/preview-settings.webp',
+]
+const homeScreenshots = computed(() =>
+  (t('home.screenshots', { returnObjects: true }) as HomeScreenshot[]).map((screenshot, index) => ({
+    ...screenshot,
+    src: screenshotSources[index],
+  })),
 )
 
 const storeLinks = [
@@ -109,7 +117,7 @@ useI18nHead()
             {{ t('home.secondaryCta') }}
           </a>
         </div>
-        <p class="hero__support">{{ t('home.support') }}</p>
+        <p class="hero__support">Chrome 125+ · Edge 125+ · Firefox 147+</p>
       </div>
 
       <figure class="product-preview">

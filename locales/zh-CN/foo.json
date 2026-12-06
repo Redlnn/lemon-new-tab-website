@@ -23,7 +23,6 @@
     "primaryCta": "安装扩展",
     "secondaryCta": "源码",
     "previewAlt": "柠檬起始页主页预览",
-    "support": "Chrome 116+ · Edge 116+ · Firefox 128+",
     "featuresTitle": "✨功能",
     "featuresIntro": "抛弃花里胡哨的工具，把基础功能做好才是好",
     "featureRows": [
@@ -57,20 +56,16 @@
     "nextScreenshot": "下一张截图",
     "screenshots": [
       {
-        "label": "默认主页",
-        "src": "/preview-home.webp"
+        "label": "默认主页"
       },
       {
-        "label": "Dock 与大时钟",
-        "src": "/preview-dock.webp"
+        "label": "Dock 与大时钟"
       },
       {
-        "label": "搜索建议",
-        "src": "/preview-search.webp"
+        "label": "搜索建议"
       },
       {
-        "label": "设置面板",
-        "src": "/preview-settings.webp"
+        "label": "设置面板"
       }
     ],
     "privacyTitle": "关于数据",

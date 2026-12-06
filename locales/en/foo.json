@@ -23,7 +23,6 @@
     "primaryCta": "Install",
     "secondaryCta": "Source code",
     "previewAlt": "Lemon New Tab homepage preview",
-    "support": "Chrome 116+ · Edge 116+ · Firefox 128+",
     "featuresTitle": "✨Features",
     "featuresIntro": "Skip flashy tools and focus on the essentials — doing the basics well is what matters.",
     "featureRows": [
@@ -57,20 +56,16 @@
     "nextScreenshot": "Next screenshot",
     "screenshots": [
       {
-        "label": "Standard homepage",
-        "src": "/preview-home.webp"
+        "label": "Standard homepage"
       },
       {
-        "label": "Dock and large clock",
-        "src": "/preview-dock.webp"
+        "label": "Dock and large clock"
       },
       {
-        "label": "Search suggestions",
-        "src": "/preview-search.webp"
+        "label": "Search suggestions"
       },
       {
-        "label": "Settings panel",
-        "src": "/preview-settings.webp"
+        "label": "Settings panel"
       }
     ],
     "privacyTitle": "About data",
