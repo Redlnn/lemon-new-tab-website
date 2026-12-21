@@ -1,4 +1,7 @@
 {
+  "brand": "Lemon New Tab",
+  "tos": "Terms of Service",
+  "privacy": "Privacy Policy",
   "title": {
     "index": "Lemon New Tab - A simple, local-first browser new tab page",
     "tos": "Terms of Service - Lemon New Tab",
@@ -10,7 +13,6 @@
     "privacyDescription": "Read the Lemon New Tab privacy policy covering local data storage, browser permissions, online features, third-party services, and user choices."
   },
   "nav": {
-    "brand": "Lemon New Tab",
     "primary": "Primary navigation",
     "overview": "Overview",
     "features": "Features",
@@ -22,16 +24,15 @@
     "backToTop": "Back to top"
   },
   "home": {
-    "title": "Lemon New Tab",
     "description": "Lemon New Tab is a local-first open-source browser extension with search, quick links, bookmarks, wallpapers, Monet dynamic themes, clock, quotes, and WebDAV sync.",
     "lead": "Make your new tab truly yours",
-    "intro": "Simple, open source, and local-first. No account to create — your settings and data stay in your browser.",
+    "intro": "Simple, open source, and local-first. No account required — all your data stays in your browser",
     "primaryCta": "Install Extension",
     "onlineCta": "Web Version",
     "secondaryCta": "Source Code",
     "scrollCue": "Scroll to interactive preview",
     "showcaseTitle": "Clear at a glance, alive with color",
-    "showcaseIntro": "Switch wallpapers to watch the clock, search bar, and surfaces harmonize through Material Design 3 Monet extraction — or toggle it off anytime.",
+    "showcaseIntro": "Pick a wallpaper you love and watch the clock, search bar, and controls harmonize with its colors. Customize your layout effortlessly between Grid and Dock.",
     "preview": {
       "searchPlaceholder": "Search",
       "sceneControlLabel": "Switch preview view",
@@ -52,7 +53,7 @@
         "misty-forest": "Misty Forest"
       }
     },
-    "featuresTitle": "The daily essentials, thoughtfully refined",
+    "featuresTitle": "The essentials, thoughtfully refined",
     "features": {
       "search": {
         "title": "Search, swift and quiet",
@@ -67,7 +68,7 @@
       "theme": {
         "title": "Monet color, drawn from your wallpaper",
         "lead": "Powered by Material Design 3.",
-        "text": "Choose Bing daily images, online APIs, local photos or videos, or live scenes. Automatically extract matching themes — or switch it off anytime."
+        "text": "Supports Bing daily images, online APIs, local photos, and built-in live scenes. Automatically extracts soft theme colors from your wallpaper, or toggle it off anytime to use your own color."
       },
       "bookmarks": {
         "title": "Bookmarks, right where you start",
@@ -77,7 +78,7 @@
       "clock": {
         "title": "Time and words, softly present",
         "lead": "Styled to match your calm.",
-        "text": "Customize clock size, weight, seconds, date, and lunar calendar, paired with daily poetry, quotes, or your own custom lines."
+        "text": "Freely adjust clock weight, seconds, date, and lunar calendar, and pair it with daily poetry, quotes, or a line of your own."
       },
       "sync": {
         "title": "Local backup, sync on your terms",
@@ -87,22 +88,12 @@
     },
     "privacyTitle": "Your data stays on your device",
     "privacyText": "No account registration, no developer-operated backend, and no features locked behind sign-in. Search suggestions, online wallpapers, and other network features can each be turned off.",
-    "privacyLink": "Read Privacy Policy",
-    "termsLink": "Terms of Service",
     "installTitle": "Install for your browser",
     "installText": "Available on major browser extension stores, or download an offline package directly from GitHub Releases.",
-    "storeVersions": {
-      "chrome": "Chrome 125 and above",
-      "edge": "Edge 125 and above",
-      "firefox": "Firefox 147 and above",
-      "github": "Offline zip build"
-    },
-    "compatNote": "Tested and published for desktop browsers only. Firefox Mobile and Edge Mobile cannot replace the native new tab page, and other Chromium-based mobile browsers are untested.",
-    "onlineNote": "Prefer not to install an extension? Try the",
-    "footerNote": "Personal open-source project, licensed under AGPL-3.0."
+    "offlineZip": "Offline zip build",
+    "onlineNote": "The extension is published for desktop browsers only and cannot replace the native new tab on most mobile browsers. You can directly use the",
+    "footerNote": "Personal project, licensed under AGPL-3.0."
   },
-  "tos": "Terms",
-  "privacy": "Privacy",
   "notFound": {
     "title": "Page not found",
     "back": "Go back"

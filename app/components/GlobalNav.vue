@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { useTranslation } from 'i18next-vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import ThemeToggle from '@/components/ThemeToggle.vue'
+import { useTranslation } from '@/composables/useI18n'
 import { DEFAULT_LANG, SUPPORTED_LANGS } from '@/routes'
 
 const { t } = useTranslation()
@@ -50,7 +50,7 @@ async function navigateSection(sectionId: string) {
 <template>
   <header class="site-nav" :class="{ 'site-nav--scrolled': props.showBg }">
     <div class="site-nav__inner">
-      <RouterLink :to="`/${currentLang}/`" class="site-nav__brand" :aria-label="t('nav.brand')">
+      <RouterLink :to="`/${currentLang}/`" class="site-nav__brand" :aria-label="t('brand')">
         <img
           class="site-nav__logo"
           src="/icon.svg"
@@ -59,7 +59,7 @@ async function navigateSection(sectionId: string) {
           height="22"
           draggable="false"
         />
-        <span>{{ t('nav.brand') }}</span>
+        <span>{{ t('brand') }}</span>
       </RouterLink>
 
       <div class="site-nav__right">

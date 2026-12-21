@@ -1,60 +1,60 @@
-import type { App } from 'vue'
+import type { SupportedLang } from '@/routes'
 
-import i18next, { type InitOptions } from 'i18next'
-import I18NextVue from 'i18next-vue'
-import en from '../../locales/en/foo.json'
-import zhCN from '../../locales/zh-CN/foo.json'
+type LocaleDict = Record<string, unknown>
 
-export const getLang = () => i18next.language
+const localeLoaders: Record<SupportedLang, () => Promise<{ default: LocaleDict }>> = {
+  'zh-CN': () => import('../../locales/zh-CN/foo.json'),
+  en: () => import('../../locales/en/foo.json'),
+}
 
-function changeDocument() {
+const localeCache = new Map<SupportedLang, LocaleDict>()
+const currentLocale = ref<SupportedLang>('en')
+const currentMessages = shallowRef<LocaleDict>({})
+
+function normalizeLang(lang?: string): SupportedLang {
+  return lang?.toLowerCase().startsWith('zh') ? 'zh-CN' : 'en'
+}
+
+function syncDocumentLang(lang: SupportedLang) {
   if (typeof document !== 'undefined') {
-    document.documentElement.lang = i18next.language
+    document.documentElement.lang = lang
   }
 }
 
-const i18nOptions: InitOptions = {
-  resources: {
-    en: { foo: en },
-    'zh-CN': { foo: zhCN },
-  },
-
-  fallbackLng: {
-    zh: ['zh-CN'],
-    default: ['en'],
-  },
-
-  load: 'currentOnly',
-  nonExplicitSupportedLngs: true,
-
-  ns: ['foo'],
-  defaultNS: 'foo',
-
-  debug: import.meta.env.DEV,
-
-  interpolation: {
-    escapeValue: false,
-  },
-}
+export const getLang = () => currentLocale.value
 
 export async function initI18n(lang: string = 'en') {
-  if (i18next.isInitialized) {
-    if (lang !== i18next.language) {
-      await i18next.changeLanguage(lang)
-    }
-    changeDocument()
-    return
+  const resolved = normalizeLang(lang)
+  let dict = localeCache.get(resolved)
+
+  if (!dict) {
+    const mod = await localeLoaders[resolved]()
+    dict = mod.default
+    localeCache.set(resolved, dict)
   }
 
-  await i18next.init({ ...i18nOptions, lng: lang })
-
-  changeDocument()
-
-  i18next.off('languageChanged', changeDocument)
-  i18next.on('languageChanged', changeDocument)
+  currentLocale.value = resolved
+  currentMessages.value = dict
+  syncDocumentLang(resolved)
 }
 
-export function i18n<T extends App>(app: T) {
-  app.use(I18NextVue, { i18next })
-  return app
+function translate(key: string): string {
+  const parts = key.split('.')
+  let value: unknown = currentMessages.value
+
+  for (const part of parts) {
+    if (value && typeof value === 'object' && part in value) {
+      value = (value as Record<string, unknown>)[part]
+    } else {
+      return key
+    }
+  }
+
+  return typeof value === 'string' ? value : key
+}
+
+export function useTranslation() {
+  return {
+    t: translate,
+  }
 }

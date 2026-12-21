@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
-import { useTranslation } from 'i18next-vue'
 import { useRouter } from 'vue-router'
+
+import { useTranslation } from '@/composables/useI18n'
 
 const { t } = useTranslation()
 const router = useRouter()

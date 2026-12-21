@@ -1,18 +1,9 @@
 <script lang="ts" setup>
-import { useDark } from '@vueuse/core'
+import { useDarkMode } from '@/composables/useDarkMode'
+import { useTranslation } from '@/composables/useI18n'
 
-import { useRoute } from 'vue-router'
-
-const isDark = useDark()
-const route = useRoute()
-
-const label = computed(() =>
-  (route.params.lang as string | undefined) === 'en' ? 'Toggle color theme' : '切换明暗主题',
-)
-
-function toggleDark() {
-  isDark.value = !isDark.value
-}
+const { isDark, toggleDark } = useDarkMode()
+const { t } = useTranslation()
 
 function toggleTheme() {
   if (!document.startViewTransition) {
@@ -24,7 +15,12 @@ function toggleTheme() {
 </script>
 
 <template>
-  <button class="theme-toggle" type="button" :aria-label="label" @click="toggleTheme">
+  <button
+    class="theme-toggle"
+    type="button"
+    :aria-label="t('nav.toggleTheme')"
+    @click="toggleTheme"
+  >
     <svg v-if="isDark" viewBox="0 0 24 24" aria-hidden="true">
       <path
         d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.7-5.7 1.4-1.4M4.9 19.1l1.4-1.4m0-11.4L4.9 4.9m14.2 14.2-1.4-1.4M12 16.5A4.5 4.5 0 1 0 12 7.5a4.5 4.5 0 0 0 0 9Z"

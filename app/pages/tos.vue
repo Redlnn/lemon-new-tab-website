@@ -1,10 +1,10 @@
 <script lang="ts" setup>
 import { useHead } from '@unhead/vue'
-import { useTranslation } from 'i18next-vue'
 import '@/assets/styles/github-markdown.css'
 
 import { useRoute } from 'vue-router'
 
+import { useTranslation } from '@/composables/useI18n'
 import { useI18nHead } from '@/composables/useI18nHead'
 
 const { t } = useTranslation()

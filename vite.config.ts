@@ -1,13 +1,10 @@
 import { fileURLToPath, URL } from 'node:url'
 
-import tailwindcss from '@tailwindcss/vite'
 import Vue from '@vitejs/plugin-vue'
 import AutoImport from 'unplugin-auto-import/vite'
-import Components from 'unplugin-vue-components/vite'
 import Markdown from 'unplugin-vue-markdown/vite'
 import { defineConfig, type Plugin } from 'vite'
 import type { ViteSSGOptions } from 'vite-ssg'
-import svgLoader from 'vite-svg-loader'
 
 declare module 'vite' {
   interface UserConfig {
@@ -72,8 +69,6 @@ export default defineConfig({
     Vue({
       include: [/\.vue$/, /\.md$/],
     }),
-    tailwindcss(),
-    svgLoader(),
     Markdown({
       include: [/\.md$/],
     }),
@@ -88,11 +83,12 @@ export default defineConfig({
       viteOptimizeDeps: true,
       dts: 'app/types/auto-imports.d.ts',
     }),
-    Components({
-      dts: 'app/types/components.d.ts',
-    }),
     seoFilesPlugin(),
   ],
+  build: {
+    target: ['chrome125', 'edge125', 'firefox147', 'safari18'],
+    cssTarget: ['chrome125', 'edge125', 'firefox147', 'safari18'],
+  },
   server: {
     host: '127.0.0.1',
   },

@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
-import { useTranslation } from 'i18next-vue'
 import { useRoute } from 'vue-router'
 
-import NewTabPreview from '@/components/NewTabPreview.vue'
+import { useTranslation } from '@/composables/useI18n'
 import { useI18nHead } from '@/composables/useI18nHead'
+
+const NewTabPreview = defineAsyncComponent(() => import('@/components/NewTabPreview.vue'))
 
 const route = useRoute()
 const currentLang = computed(() => (route.params.lang as 'zh-CN' | 'en') || 'zh-CN')
@@ -29,16 +30,19 @@ const storeLinks = [
   {
     key: 'chrome',
     label: 'Chrome Web Store',
+    version: 'Chrome 125+',
     href: 'https://chromewebstore.google.com/detail/bhbpmpflnpnkjanfgbjjhldccbckjohb',
   },
   {
     key: 'edge',
     label: 'Edge Add-ons',
+    version: 'Edge 125+',
     href: 'https://microsoftedge.microsoft.com/addons/detail/keikkgfgidagjlicckkangkfgnbdjdnh',
   },
   {
     key: 'firefox',
     label: 'Firefox Add-ons',
+    version: 'Firefox 147+',
     href: 'https://addons.mozilla.org/firefox/addon/lemon-new-tab/',
   },
   {
@@ -84,11 +88,45 @@ useHead({
 })
 useI18nHead()
 
-// Gentle Apple scroll reveal (client-only progressive enhancement; SSG remains fully visible)
+// Gentle Apple scroll reveal + below-the-fold lazy mount for NewTabPreview (keeps initial HTML/CSS/JS tiny)
 const homeRef = ref<HTMLElement | null>(null)
+const previewHostRef = ref<HTMLElement | null>(null)
+const shouldMountPreview = ref(false)
 let revealObserver: IntersectionObserver | undefined
+let previewObserver: IntersectionObserver | undefined
+let previewIdleHandle: number | undefined
+let previewTimer: ReturnType<typeof setTimeout> | undefined
+
+function mountPreview() {
+  if (shouldMountPreview.value) return
+  shouldMountPreview.value = true
+  previewObserver?.disconnect()
+  if (previewIdleHandle !== undefined && 'cancelIdleCallback' in window) {
+    window.cancelIdleCallback(previewIdleHandle)
+  }
+  if (previewTimer) clearTimeout(previewTimer)
+}
 
 onMounted(() => {
+  if (previewHostRef.value && typeof IntersectionObserver !== 'undefined') {
+    previewObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          mountPreview()
+        }
+      },
+      { rootMargin: '500px 0px' },
+    )
+    previewObserver.observe(previewHostRef.value)
+  }
+
+  // Warm the async preview chunk during idle time so scrolling down feels instant
+  if ('requestIdleCallback' in window) {
+    previewIdleHandle = window.requestIdleCallback(mountPreview, { timeout: 2200 })
+  } else {
+    previewTimer = setTimeout(mountPreview, 1500)
+  }
+
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const targets = homeRef.value?.querySelectorAll<HTMLElement>('[data-reveal]')
   if (!targets?.length) return
@@ -120,6 +158,11 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   revealObserver?.disconnect()
+  previewObserver?.disconnect()
+  if (previewIdleHandle !== undefined && 'cancelIdleCallback' in window) {
+    window.cancelIdleCallback(previewIdleHandle)
+  }
+  if (previewTimer) clearTimeout(previewTimer)
 })
 </script>
 
@@ -131,7 +174,7 @@ onBeforeUnmount(() => {
         <img
           class="hero__logo"
           src="/icon.svg"
-          :alt="t('home.title')"
+          :alt="t('brand')"
           width="88"
           height="88"
           draggable="false"
@@ -185,8 +228,14 @@ onBeforeUnmount(() => {
           <p>{{ t('home.showcaseIntro') }}</p>
         </header>
 
-        <div data-reveal>
-          <NewTabPreview />
+        <div ref="previewHostRef" data-reveal>
+          <NewTabPreview v-if="shouldMountPreview" />
+          <div v-else class="preview-skeleton" aria-hidden="true">
+            <div class="preview-skeleton__frame">
+              <div class="preview-skeleton__screen" />
+            </div>
+            <div class="preview-skeleton__controls" />
+          </div>
         </div>
       </div>
     </section>
@@ -340,11 +389,11 @@ onBeforeUnmount(() => {
         <p class="privacy__text">{{ t('home.privacyText') }}</p>
         <div class="privacy__links">
           <RouterLink class="chevron-link" :to="`/${currentLang}/privacy`">
-            <span>{{ t('home.privacyLink') }}</span>
+            <span>{{ t('privacy') }}</span>
             <span class="chevron-link__arrow" aria-hidden="true">›</span>
           </RouterLink>
           <RouterLink class="chevron-link" :to="`/${currentLang}/tos`">
-            <span>{{ t('home.termsLink') }}</span>
+            <span>{{ t('tos') }}</span>
             <span class="chevron-link__arrow" aria-hidden="true">›</span>
           </RouterLink>
         </div>
@@ -398,30 +447,25 @@ onBeforeUnmount(() => {
             <div class="store-card__body">
               <div class="store-card__name">{{ item.label }}</div>
               <div class="store-card__meta">
-                <span>{{ t(`home.storeVersions.${item.key}`) }}</span>
+                <span>{{ 'version' in item ? item.version : t('home.offlineZip') }}</span>
                 <span class="store-card__arrow" aria-hidden="true">›</span>
               </div>
             </div>
           </a>
         </div>
 
-        <div class="install__notes" data-reveal>
-          <p class="install__compat-note">
-            {{ t('home.compatNote') }}
-          </p>
-          <p class="install__online-note">
-            <span>{{ t('home.onlineNote') }}</span>
-            <a
-              class="install__online-link"
-              :href="ONLINE_VERSION_URL"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>{{ t('home.onlineCta') }}</span>
-              <span aria-hidden="true">›</span>
-            </a>
-          </p>
-        </div>
+        <p class="install__online-note" data-reveal>
+          <span>{{ t('home.onlineNote') }}</span>
+          <a
+            class="install__online-link"
+            :href="ONLINE_VERSION_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{{ t('home.onlineCta') }}</span>
+            <span aria-hidden="true">›</span>
+          </a>
+        </p>
       </div>
     </section>
 
@@ -433,8 +477,8 @@ onBeforeUnmount(() => {
           <a :href="ONLINE_VERSION_URL" target="_blank" rel="noopener noreferrer">
             {{ t('home.onlineCta') }}
           </a>
-          <RouterLink :to="`/${currentLang}/privacy`">{{ t('home.privacyLink') }}</RouterLink>
-          <RouterLink :to="`/${currentLang}/tos`">{{ t('home.termsLink') }}</RouterLink>
+          <RouterLink :to="`/${currentLang}/privacy`">{{ t('privacy') }}</RouterLink>
+          <RouterLink :to="`/${currentLang}/tos`">{{ t('tos') }}</RouterLink>
           <a href="https://github.com/Redlnn/lemon-new-tab-page" target="_blank" rel="noreferrer">
             GitHub
           </a>
@@ -677,6 +721,27 @@ onBeforeUnmount(() => {
   font-size: clamp(16px, 1.9vw, 18px);
   line-height: 1.6;
   color: var(--color-text-muted);
+}
+
+/* Exact-ratio placeholder while async NewTabPreview hydrates below the fold (0 CLS) */
+.preview-skeleton__frame {
+  padding: 10px;
+  background: #141416;
+  border-radius: 26px;
+  box-shadow: var(--shadow-display);
+}
+
+.preview-skeleton__screen {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 480px;
+  background: radial-gradient(circle at 50% 38%, rgb(245 184 0 / 0.16), rgb(20 20 24 / 0.94) 68%);
+  border-radius: 17px;
+}
+
+.preview-skeleton__controls {
+  height: 40px;
+  margin-top: 28px;
 }
 
 /* APPLE BORDERLESS FEATURE GALLERY */
@@ -1048,44 +1113,26 @@ onBeforeUnmount(() => {
   transform: translateX(2px);
 }
 
-.install__notes {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: center;
-  margin-top: 28px;
-  text-align: center;
-}
-
-.install__compat-note {
+.install__online-note {
   max-width: 680px;
-  margin: 0;
+  margin: 28px auto 0;
   font-size: 13px;
   line-height: 1.6;
   color: var(--color-text-muted);
+  text-align: center;
   text-wrap: balance;
-}
-
-.install__online-note {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  font-size: 13px;
-  color: var(--color-text-soft);
-  user-select: none;
-  -webkit-user-select: none;
 }
 
 .install__online-link {
   display: inline-flex;
   gap: 3px;
   align-items: center;
+  margin-left: 5px;
   font-weight: 500;
   color: var(--color-link);
   text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .install__online-link:hover span:first-child {
