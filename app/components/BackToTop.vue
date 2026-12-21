@@ -76,8 +76,8 @@ onBeforeUnmount(() => {
   border: 1px solid var(--color-hairline);
   border-radius: 50%;
   box-shadow: var(--shadow-card);
-  backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
   transition:
     color 180ms ease,
     background-color 180ms ease,

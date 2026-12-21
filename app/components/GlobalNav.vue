@@ -108,8 +108,8 @@ async function navigateSection(sectionId: string) {
   -webkit-user-select: none;
   background: var(--color-nav-bg);
   border-bottom: 1px solid transparent;
-  backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
   transition:
     background-color 220ms ease,
     border-color 220ms ease;

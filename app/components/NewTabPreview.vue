@@ -61,9 +61,7 @@ function toggleMonet(next?: boolean) {
   pauseAutoCycle()
   const target = typeof next === 'boolean' ? next : !monetEnabled.value
   monetEnabled.value = target
-  if (target) {
-    colorfulMode.value = true
-  }
+  colorfulMode.value = target
 }
 
 // Deterministic initial time for SSG hydration safety; ticks live after mount.
@@ -736,7 +734,7 @@ onBeforeUnmount(() => {
         <div
           class="ntp-bg"
           :class="{
-            'ntp-bg--focused': isSearchVisualFocused || activeScene === 'settings',
+            'ntp-bg--focused': isSearchVisualFocused,
           }"
           aria-hidden="true"
         >
@@ -750,7 +748,6 @@ onBeforeUnmount(() => {
               decoding="async"
             />
           </Transition>
-          <div class="ntp-bg__vignette" />
         </div>
 
         <!-- Main New Tab Canvas (clicking blank backdrop dismisses search / settings / launchpad) -->
@@ -1319,10 +1316,7 @@ onBeforeUnmount(() => {
                         <span class="nt-primary-picker__box">
                           {{ isZh ? '山吹' : 'Yamabuki' }}
                         </span>
-                        <span
-                          class="nt-primary-picker__swatch"
-                          :style="{ backgroundColor: activeThemeVars['--el-color-primary'] }"
-                        />
+                        <span class="nt-primary-picker__swatch" style="background-color: #f5b800" />
                       </div>
                     </div>
 
@@ -1550,61 +1544,60 @@ onBeforeUnmount(() => {
 
 .ntp-screen {
   --le-overlay-base: var(--el-bg-color-overlay);
-  --le-bg-color-overlay-search: color-mix(in oklch, var(--le-overlay-base), transparent 50%);
-  --le-bg-color-overlay-search-hover: color-mix(in oklch, var(--le-overlay-base), transparent 35%);
-  --le-bg-color-overlay-search-focus: color-mix(in oklch, var(--le-overlay-base), transparent 20%);
-  --le-bg-color-overlay-search-subtle: color-mix(in oklch, var(--le-overlay-base), transparent 60%);
-  --le-bg-color-overlay-quick-links: color-mix(in oklch, var(--le-overlay-base), transparent 60%);
+  --le-bg-color-overlay-search: color-mix(in srgb, var(--le-overlay-base), transparent 50%);
+  --le-bg-color-overlay-search-hover: color-mix(in srgb, var(--le-overlay-base), transparent 35%);
+  --le-bg-color-overlay-search-focus: color-mix(in srgb, var(--le-overlay-base), transparent 20%);
+  --le-bg-color-overlay-search-subtle: color-mix(in srgb, var(--le-overlay-base), transparent 60%);
+  --le-bg-color-overlay-quick-links: color-mix(in srgb, var(--le-overlay-base), transparent 60%);
   --le-bg-color-overlay-quick-links-hover: color-mix(
-    in oklch,
+    in srgb,
     var(--le-overlay-base),
     transparent 30%
   );
   --le-bg-color-overlay-quick-links-strong: color-mix(
-    in oklch,
+    in srgb,
     var(--le-overlay-base),
     transparent 20%
   );
   --le-bg-color-overlay-quick-links-subtle: color-mix(
-    in oklch,
+    in srgb,
     var(--le-overlay-base),
     transparent 80%
   );
-  --le-bg-color-overlay-yiyan: color-mix(in oklch, var(--le-overlay-base), transparent 80%);
-  --le-bg-color-overlay-action-btns: color-mix(in oklch, var(--le-overlay-base), transparent 90%);
+  --le-bg-color-overlay-yiyan: color-mix(in srgb, var(--le-overlay-base), transparent 80%);
+  --le-bg-color-overlay-action-btns: color-mix(in srgb, var(--le-overlay-base), transparent 90%);
   --le-bg-color-overlay-action-btns-hover: color-mix(
-    in oklch,
+    in srgb,
     var(--le-overlay-base),
     transparent 60%
   );
-  --le-bg-color-overlay-dialog: color-mix(in oklch, var(--le-overlay-base), transparent 15%);
+  --le-bg-color-overlay-dialog: color-mix(in srgb, var(--le-overlay-base), transparent 15%);
   --le-bg-color-overlay-dialog-secondary: color-mix(
-    in oklch,
+    in srgb,
     var(--le-overlay-base),
     transparent 20%
   );
-  --le-bg-color-overlay-dialog-menu: color-mix(in oklch, var(--le-overlay-base), transparent 30%);
-  --clock-color: #ffffff;
+  --le-bg-color-overlay-dialog-menu: color-mix(in srgb, var(--le-overlay-base), transparent 30%);
+  --clock-color: var(--el-fill-color-blank);
   --clock-colorful-number: var(--el-color-primary-light-5);
   --clock-gradient-start: var(--el-color-primary-light-9);
   --clock-gradient-middle: var(--el-color-primary-light-7);
   --clock-gradient-end: var(--el-color-primary-light-5);
+  --clock-time-shadow: 0 6px 13px rgb(0 0 0 / 0.3), 1px 1px 2px rgb(0 0 0 / 0.1);
+  --clock-date-shadow: 0 3px 6px rgb(0 0 0 / 0.3), 1px 1px 2px rgb(0 0 0 / 0.1);
   --nt-shadow: 0 12px 32px rgb(0 0 0 / 0.14), 0 2px 6px rgb(0 0 0 / 0.08);
   --nt-bezier: cubic-bezier(0.65, 0.05, 0.1, 1);
 
   /* Authentic Settings tokens (settings.scss:5-133) */
   --settings-dialog-bg: var(--le-bg-color-overlay-dialog-secondary);
-  --settings-aside-bg: color-mix(in oklch, var(--el-fill-color-dark), transparent 20%);
-  --settings-items-bg: color-mix(in oklch, var(--el-bg-color), transparent 20%);
-  --settings-group-bg: color-mix(in oklch, var(--el-fill-color-dark), transparent 30%);
-  --settings-back-bg: color-mix(in oklch, var(--el-fill-color-blank), transparent 20%);
-  --settings-option-bg: color-mix(in oklch, var(--el-bg-color-page), transparent 20%);
-  --settings-option-active-bg: color-mix(
-    in oklch,
-    var(--el-color-primary-light-9),
-    transparent 30%
-  );
-  --settings-menu-active-bg: color-mix(in oklch, var(--el-color-primary-light-9), transparent 30%);
+  --settings-aside-bg: color-mix(in srgb, var(--el-fill-color-dark), transparent 20%);
+  --settings-items-bg: color-mix(in srgb, var(--el-bg-color), transparent 20%);
+  --settings-group-bg: color-mix(in srgb, var(--el-fill-color-dark), transparent 30%);
+  --settings-back-bg: color-mix(in srgb, var(--el-fill-color-blank), transparent 20%);
+  --settings-option-bg: color-mix(in srgb, var(--el-bg-color-page), transparent 20%);
+  --settings-option-active-bg: color-mix(in srgb, var(--el-color-primary-light-9), transparent 30%);
+  --settings-menu-hover-bg: color-mix(in srgb, var(--el-fill-color-dark), transparent 30%);
+  --settings-menu-active-bg: color-mix(in srgb, var(--el-color-primary-light-9), transparent 30%);
 
   position: relative;
   aspect-ratio: 16 / 10;
@@ -1623,7 +1616,9 @@ onBeforeUnmount(() => {
   --clock-gradient-start: var(--el-color-primary-dark-2);
   --clock-gradient-middle: var(--el-color-primary);
   --clock-gradient-end: var(--el-color-primary-light-3);
-  --settings-aside-bg: color-mix(in oklch, var(--el-fill-color-lighter), transparent 20%);
+  --clock-time-shadow: 0 1px 8px rgb(0 0 0 / 0.5), 1px 1px 2px rgb(0 0 0 / 0.1);
+  --clock-date-shadow: 0 1px 4px rgb(0 0 0 / 0.5), 1px 1px 2px rgb(0 0 0 / 0.1);
+  --settings-aside-bg: color-mix(in srgb, var(--el-fill-color-lighter), transparent 20%);
 }
 
 .ntp-screen--colorful:not(.ntp-screen--monet) {
@@ -1652,24 +1647,21 @@ onBeforeUnmount(() => {
 
 .ntp-screen--colorful {
   --settings-aside-bg: var(--le-bg-color-overlay-dialog-menu);
-  --settings-items-bg: color-mix(in oklch, var(--el-color-primary-light-9), transparent 20%);
-  --settings-group-bg: color-mix(in oklch, var(--el-color-primary-light-8), transparent 30%);
-  --settings-back-bg: color-mix(in oklch, var(--el-color-primary-light-8), transparent 20%);
-  --settings-option-bg: color-mix(in oklch, var(--el-color-primary-light-9), transparent 20%);
-  --settings-option-active-bg: color-mix(
-    in oklch,
-    var(--el-color-primary-light-8),
-    transparent 30%
-  );
+  --settings-items-bg: color-mix(in srgb, var(--el-color-primary-light-9), transparent 20%);
+  --settings-group-bg: color-mix(in srgb, var(--el-color-primary-light-8), transparent 30%);
+  --settings-back-bg: color-mix(in srgb, var(--el-color-primary-light-8), transparent 20%);
+  --settings-option-bg: color-mix(in srgb, var(--el-color-primary-light-9), transparent 20%);
+  --settings-option-active-bg: color-mix(in srgb, var(--el-color-primary-light-8), transparent 30%);
+  --settings-menu-hover-bg: color-mix(in srgb, var(--el-color-primary-light-9), transparent 30%);
 }
 
-/* Real Wallpaper Background */
+/* Real Wallpaper Background (matches Background.vue + default.ts: blur=3px, vignette=false) */
 .ntp-bg {
   position: absolute;
-  inset: -16px;
+  inset: -6px;
   z-index: 0;
-  transform: scale(1.02);
-  filter: blur(2px);
+  transform: scale(1);
+  filter: blur(3px);
   transition:
     transform 260ms var(--nt-bezier),
     filter 260ms var(--nt-bezier);
@@ -1677,7 +1669,7 @@ onBeforeUnmount(() => {
 
 .ntp-bg--focused {
   transform: scale(1.1);
-  filter: blur(12px);
+  filter: blur(13px);
 }
 
 .ntp-bg__img {
@@ -1686,15 +1678,6 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.ntp-bg__vignette {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 50% 42%, rgb(0 0 0 / 0.06) 0%, rgb(0 0 0 / 0.28) 100%),
-    linear-gradient(180deg, rgb(0 0 0 / 0.14) 0%, transparent 26%, rgb(0 0 0 / 0.24) 100%);
-  pointer-events: none;
 }
 
 .ntp-bg-fade-enter-active,
@@ -1755,9 +1738,7 @@ onBeforeUnmount(() => {
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  text-shadow:
-    0 6px 13px rgb(0 0 0 / 0.3),
-    1px 1px 2px rgb(0 0 0 / 0.12);
+  text-shadow: var(--clock-time-shadow);
 }
 
 .nt-clock--giant .nt-clock__row {
@@ -1826,9 +1807,7 @@ onBeforeUnmount(() => {
   margin-top: 6px;
   font-size: 13px;
   font-weight: 500;
-  text-shadow:
-    0 3px 6px rgb(0 0 0 / 0.3),
-    1px 1px 2px rgb(0 0 0 / 0.12);
+  text-shadow: var(--clock-date-shadow);
 }
 
 .nt-clock__date--giant {
@@ -1858,8 +1837,8 @@ onBeforeUnmount(() => {
   border-radius: var(--search-height);
   background-color: var(--le-bg-color-overlay-search);
   box-shadow: var(--nt-shadow);
-  backdrop-filter: blur(10px) saturate(1.4) brightness(1.1);
   -webkit-backdrop-filter: blur(10px) saturate(1.4) brightness(1.1);
+  backdrop-filter: blur(10px) saturate(1.4) brightness(1.1);
   transition:
     width 220ms var(--nt-bezier),
     background-color 180ms ease;
@@ -1949,6 +1928,20 @@ onBeforeUnmount(() => {
   color: var(--el-text-color-regular);
 }
 
+.nt-search__form:hover:not(.nt-search__form--focus) .nt-search__input::placeholder {
+  color: var(--el-text-color-primary);
+}
+
+.ntp-screen--dark:not(.ntp-screen--monet) .nt-search__input::placeholder {
+  color: var(--el-text-color-secondary);
+}
+
+.ntp-screen--dark:not(.ntp-screen--monet)
+  .nt-search__form:hover:not(.nt-search__form--focus)
+  .nt-search__input::placeholder {
+  color: var(--el-text-color-regular);
+}
+
 /* Faithful Search Suggestions (SearchSuggestionArea.vue) */
 .nt-suggestions {
   position: absolute;
@@ -1959,8 +1952,8 @@ onBeforeUnmount(() => {
   border-radius: 20px;
   background-color: var(--le-bg-color-overlay-search);
   box-shadow: var(--nt-shadow);
-  backdrop-filter: blur(26px) saturate(1.4) brightness(1.1);
-  -webkit-backdrop-filter: blur(26px) saturate(1.4) brightness(1.1);
+  -webkit-backdrop-filter: blur(30px) saturate(1.4) brightness(1.1);
+  backdrop-filter: blur(30px) saturate(1.4) brightness(1.1);
   animation: nt-pop 160ms var(--nt-bezier);
 }
 
@@ -2044,21 +2037,24 @@ onBeforeUnmount(() => {
   justify-content: center;
   width: 48px;
   height: 48px;
-  color: var(--el-text-color-primary);
+  color: var(--el-text-color-regular);
   background: var(--le-bg-color-overlay-quick-links);
-  border: 1px solid rgb(255 255 255 / 0.16);
+  border: 1px solid rgb(255 255 255 / 0.1);
   border-radius: 50%;
   box-shadow: var(--nt-shadow);
-  backdrop-filter: blur(10px) saturate(1.4) brightness(1.1);
   -webkit-backdrop-filter: blur(10px) saturate(1.4) brightness(1.1);
+  backdrop-filter: blur(10px) saturate(1.4) brightness(1.1);
   transition:
     background-color 140ms ease,
-    transform 160ms ease;
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nt-ql-item:hover .nt-ql-icon {
   background: var(--le-bg-color-overlay-quick-links-hover);
-  transform: translateY(-2px);
+  transform: scale(1.08);
+  transition:
+    background-color 140ms ease,
+    transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .nt-site-svg {
@@ -2091,7 +2087,8 @@ onBeforeUnmount(() => {
   color: var(--el-color-primary);
   background: var(--le-bg-color-overlay-quick-links-subtle);
   border-radius: 50%;
-  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4) brightness(1.1);
+  backdrop-filter: blur(10px) saturate(1.4) brightness(1.1);
 }
 
 .nt-ql-pin svg {
@@ -2137,8 +2134,8 @@ onBeforeUnmount(() => {
   align-items: center;
   padding: 36px 32px 86px;
   background: rgb(0 0 0 / 0.34);
-  backdrop-filter: blur(34px) saturate(1.5);
   -webkit-backdrop-filter: blur(34px) saturate(1.5);
+  backdrop-filter: blur(34px) saturate(1.5);
 }
 
 .nt-launchpad-enter-active,
@@ -2297,11 +2294,10 @@ onBeforeUnmount(() => {
   height: calc(var(--item-size) + var(--dock-padding) * 2);
   padding: var(--dock-padding);
   background-color: var(--le-bg-color-overlay-quick-links);
-  border: 1px solid rgb(255 255 255 / 0.18);
   border-radius: var(--dock-radius);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.16);
-  backdrop-filter: blur(10px) saturate(1.2) brightness(1.1);
+  box-shadow: 0 4px 6px rgb(0 0 0 / 0.1);
   -webkit-backdrop-filter: blur(10px) saturate(1.2) brightness(1.1);
+  backdrop-filter: blur(10px) saturate(1.2) brightness(1.1);
   transform: translateX(-50%);
 }
 
@@ -2384,9 +2380,9 @@ onBeforeUnmount(() => {
   color: var(--el-text-color-primary);
   background-color: var(--settings-dialog-bg);
   border-radius: 20px;
-  box-shadow: 0 0 18px 0 color-mix(in oklch, var(--el-bg-color-page), transparent 55%);
-  backdrop-filter: blur(12px) saturate(1.4) brightness(1.08);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4) brightness(1.08);
+  box-shadow: 0 0 15px 0 color-mix(in srgb, var(--el-bg-color-page), transparent 60%);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4) brightness(1.1);
+  backdrop-filter: blur(10px) saturate(1.4) brightness(1.1);
   transition: background-color 180ms ease;
 }
 
@@ -2433,6 +2429,11 @@ onBeforeUnmount(() => {
   font-size: 12px;
   color: var(--el-text-color-primary);
   border-radius: 10px;
+  transition: background-color 150ms ease;
+}
+
+.nt-settings-menu__item:hover {
+  background-color: var(--settings-menu-hover-bg);
 }
 
 .nt-settings-menu__item.is-active {
@@ -2682,7 +2683,7 @@ onBeforeUnmount(() => {
 .nt-el-tag--primary {
   color: var(--el-color-primary);
   background: var(--el-color-primary-light-9);
-  border-color: var(--el-color-primary-light-7);
+  border-color: var(--el-color-primary-light-8);
 }
 
 /* Faithful Element Plus switch */
@@ -2714,12 +2715,18 @@ onBeforeUnmount(() => {
 }
 
 .nt-switch.is-on .nt-switch__thumb {
-  background: var(--le-on-primary);
   transform: translateX(20px);
+}
+
+.ntp-screen--dark.ntp-screen--monet .nt-switch.is-on .nt-switch__thumb {
+  background: var(--le-on-primary);
 }
 
 /* Faithful YiYan (YiYan.vue) */
 .nt-yiyan {
+  --yiyan-color: var(--el-fill-color-darker);
+  --yiyan-hover-color: var(--el-fill-color-blank);
+
   position: absolute;
   bottom: 22px;
   left: 50%;
@@ -2727,14 +2734,20 @@ onBeforeUnmount(() => {
   max-width: min(460px, 86%);
   padding: 10px 18px;
   font-size: 12px;
-  color: rgb(255 255 255 / 0.88);
+  color: var(--yiyan-color);
   text-align: center;
-  text-shadow: 1px 1px 3px rgb(0 0 0 / 0.45);
+  text-shadow: 1px 1px 3px rgb(0 0 0 / 0.4);
   border-radius: 16px;
   transform: translateX(-50%);
   transition:
     background-color 180ms ease,
-    backdrop-filter 180ms ease;
+    backdrop-filter 180ms ease,
+    color 180ms ease;
+}
+
+.ntp-screen--dark .nt-yiyan {
+  --yiyan-color: var(--el-text-color-regular);
+  --yiyan-hover-color: var(--el-text-color-primary);
 }
 
 .nt-yiyan--dock {
@@ -2742,6 +2755,8 @@ onBeforeUnmount(() => {
 }
 
 .nt-yiyan:hover {
+  color: var(--yiyan-hover-color);
+  text-shadow: 1px 1px 3px rgb(0 0 0 / 0.6);
   background-color: var(--le-bg-color-overlay-yiyan);
   backdrop-filter: blur(10px) saturate(1.2) brightness(1.1);
 }
@@ -2767,10 +2782,11 @@ onBeforeUnmount(() => {
   flex-direction: row-reverse;
   gap: 2px;
   padding: 4px;
-  color: rgb(255 255 255 / 0.82);
+  color: rgb(from var(--el-text-color-secondary) r g b / 30%);
   background-color: var(--le-bg-color-overlay-action-btns);
   border-radius: 999px;
-  backdrop-filter: blur(6px) saturate(1.4);
+  -webkit-backdrop-filter: blur(5px) saturate(1.4) brightness(1);
+  backdrop-filter: blur(5px) saturate(1.4) brightness(1);
   transition:
     background-color 180ms ease,
     color 180ms ease;
@@ -2821,6 +2837,7 @@ onBeforeUnmount(() => {
 }
 
 .nt-action-btn--settings:hover svg {
+  filter: drop-shadow(0 0 3px rgb(255 255 255 / 0.6));
   transform: rotate(90deg);
 }
 

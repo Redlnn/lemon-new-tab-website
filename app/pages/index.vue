@@ -921,19 +921,19 @@ onBeforeUnmount(() => {
 }
 
 .mock-orb--gold {
-  background: linear-gradient(135deg, #f3d7a3, #966b32);
+  background: linear-gradient(135deg, #efbd8c, #825522);
 }
 
 .mock-orb--blue {
-  background: linear-gradient(135deg, #9ecbe5, #2b5a78);
+  background: linear-gradient(135deg, #a5cce5, #2e6582);
 }
 
 .mock-orb--rose {
-  background: linear-gradient(135deg, #f6c4cf, #a66271);
+  background: linear-gradient(135deg, #f6b6bf, #8a4d58);
 }
 
 .mock-orb--green {
-  background: linear-gradient(135deg, #b5cfa5, #3d5d33);
+  background: linear-gradient(135deg, #aed0a6, #42683e);
 }
 
 .gallery-visual--bookmarks {
