@@ -23,6 +23,7 @@ const pagePath = computed(() => {
   const langPattern = SUPPORTED_LANGS.join('|')
   return route.path.replace(new RegExp(`^/(${langPattern})`), '') || '/'
 })
+const isHomePage = computed(() => pagePath.value === '/')
 
 function getLocalizedPath(lang: string) {
   if (pagePath.value === '/') return `/${lang}/`
@@ -33,35 +34,66 @@ async function switchLang() {
   const nextLang = currentLang.value === 'zh-CN' ? 'en' : 'zh-CN'
   await router.push(getLocalizedPath(nextLang))
 }
+
+async function navigateSection(sectionId: string) {
+  if (!isHomePage.value) {
+    await router.push({ path: `/${currentLang.value}/`, hash: `#${sectionId}` })
+    return
+  }
+  const el = document.getElementById(sectionId)
+  if (!el) return
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+}
 </script>
 
 <template>
-  <header class="site-nav" :class="{ 'site-nav--visible': props.showBg }">
-    <RouterLink :to="`/${currentLang}/`" class="site-nav__brand" aria-label="Lemon New Tab">
-      <img src="/icon.svg" alt="" width="30" height="30" />
-      <span>Lemon New Tab</span>
-    </RouterLink>
+  <header class="site-nav" :class="{ 'site-nav--scrolled': props.showBg }">
+    <div class="site-nav__inner">
+      <RouterLink :to="`/${currentLang}/`" class="site-nav__brand" :aria-label="t('nav.brand')">
+        <img
+          class="site-nav__logo"
+          src="/icon.svg"
+          alt=""
+          width="22"
+          height="22"
+          draggable="false"
+        />
+        <span>{{ t('nav.brand') }}</span>
+      </RouterLink>
 
-    <nav class="site-nav__links" :aria-label="t('nav.primary')">
-      <RouterLink :to="`/${currentLang}/privacy`">{{ t('privacy') }}</RouterLink>
-      <RouterLink :to="`/${currentLang}/tos`">{{ t('tos') }}</RouterLink>
-      <a href="https://github.com/Redlnn/lemon-new-tab-page" target="_blank" rel="noreferrer">
-        GitHub
-      </a>
-      <button
-        class="site-nav__icon-btn"
-        type="button"
-        :aria-label="t('nav.switchLang')"
-        @click="switchLang"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M4 5h8M8 3v2m1.5 0c-.8 3-2.7 5.5-5.5 7.1m2.6-4.5c1.1 1.8 2.8 3.3 5.1 4.4M14 19l4-9 4 9m-6.6-3h5.2"
-          />
-        </svg>
-      </button>
-      <ThemeToggle />
-    </nav>
+      <div class="site-nav__right">
+        <nav class="site-nav__links" :aria-label="t('nav.primary')">
+          <a href="#showcase" @click.prevent="navigateSection('showcase')">
+            {{ t('nav.overview') }}
+          </a>
+          <a href="#features" @click.prevent="navigateSection('features')">
+            {{ t('nav.features') }}
+          </a>
+          <a href="#privacy" @click.prevent="navigateSection('privacy')">
+            {{ t('nav.privacy') }}
+          </a>
+          <a href="#install" @click.prevent="navigateSection('install')">
+            {{ t('nav.install') }}
+          </a>
+        </nav>
+
+        <div class="site-nav__actions">
+          <button
+            class="site-nav__lang"
+            type="button"
+            :aria-label="t('nav.switchLang')"
+            @click="switchLang"
+          >
+            {{ currentLang === 'zh-CN' ? 'EN' : '中' }}
+          </button>
+          <ThemeToggle />
+          <a class="site-nav__cta" href="#install" @click.prevent="navigateSection('install')">
+            {{ t('nav.cta') }}
+          </a>
+        </div>
+      </div>
+    </div>
   </header>
 </template>
 
@@ -69,48 +101,64 @@ async function switchLang() {
 .site-nav {
   position: fixed;
   inset: 0 0 auto;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  height: 68px;
-  padding: 0 var(--page-inline);
+  z-index: 30;
+  height: 52px;
   color: var(--color-text);
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--color-nav-bg);
   border-bottom: 1px solid transparent;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
   transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    backdrop-filter 180ms ease;
+    background-color 220ms ease,
+    border-color 220ms ease;
 }
 
-.site-nav--visible {
-  background: color-mix(in srgb, var(--color-bg) 86%, transparent);
-  border-bottom-color: var(--color-border);
-  backdrop-filter: blur(18px);
+.site-nav--scrolled {
+  border-bottom-color: var(--color-hairline);
+}
+
+.site-nav__inner {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  width: min(calc(100% - var(--page-inline) * 2), var(--content-width));
+  height: 100%;
+  margin: 0 auto;
 }
 
 .site-nav__brand {
   display: inline-flex;
+  gap: 9px;
   align-items: center;
-  gap: 10px;
   min-width: 0;
-  font-size: 14px;
-  font-weight: 650;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: inherit;
   text-decoration: none;
 }
 
-.site-nav__brand img {
+.site-nav__logo {
   display: block;
-  flex: 0 0 auto;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+}
+
+.site-nav__right {
+  display: flex;
+  gap: 24px;
+  align-items: center;
 }
 
 .site-nav__links {
   display: flex;
+  gap: 22px;
   align-items: center;
-  gap: 18px;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--color-text-muted);
 }
 
@@ -124,53 +172,61 @@ async function switchLang() {
   color: var(--color-text);
 }
 
-.site-nav__icon-btn {
-  display: inline-flex;
+.site-nav__actions {
+  display: flex;
+  gap: 10px;
   align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  padding: 0;
+}
+
+.site-nav__lang {
+  padding: 4px 6px;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--color-text-muted);
   cursor: pointer;
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
-  transition:
-    color 160ms ease,
-    background-color 160ms ease,
-    border-color 160ms ease;
+  border: 0;
+  transition: color 160ms ease;
 }
 
-.site-nav__icon-btn:hover {
+.site-nav__lang:hover {
   color: var(--color-text);
-  background: var(--color-bg-soft);
-  border-color: var(--color-border);
 }
 
-.site-nav__icon-btn svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
+.site-nav__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 26px;
+  padding: 0 13px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-pill-ink);
+  text-decoration: none;
+  background: var(--color-pill-bg);
+  border-radius: 999px;
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease;
 }
 
-@media (width <= 760px) {
-  .site-nav {
-    height: 62px;
-    gap: 12px;
-  }
+.site-nav__cta:hover {
+  background: var(--color-pill-hover);
+}
 
-  .site-nav__brand span {
+@media (width <= 680px) {
+  .site-nav__links {
     display: none;
   }
 
-  .site-nav__links {
-    gap: 10px;
-    font-size: 12px;
+  .site-nav__brand {
+    gap: 7px;
+    font-size: 16px;
+  }
+
+  .site-nav__logo {
+    width: 20px;
+    height: 20px;
   }
 }
 </style>

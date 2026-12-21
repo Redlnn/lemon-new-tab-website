@@ -10,70 +10,95 @@
     "privacyDescription": "查看柠檬起始页的隐私政策，了解扩展数据存储、浏览器权限、联网功能、第三方服务和用户选择。"
   },
   "nav": {
+    "brand": "柠檬起始页",
     "primary": "主导航",
+    "overview": "概览",
     "features": "功能",
+    "privacy": "隐私",
+    "install": "获取",
+    "cta": "安装",
     "switchLang": "切换语言",
-    "toggleTheme": "切换明暗主题"
+    "toggleTheme": "切换明暗主题",
+    "backToTop": "返回顶部"
   },
   "home": {
     "title": "柠檬起始页",
-    "description": "柠檬起始页是一款本地优先的开源浏览器新标签页扩展，支持搜索、快速导航、书签、壁纸、动态主题、时钟语录与浏览器同步。",
-    "lead": "让新标签页成为你想要的样子",
-    "intro": "无需注册账号，所有数据保存在本地。自定义选项丰富，想怎么样就怎么样。",
+    "description": "柠檬起始页是一款本地优先的开源浏览器新标签页扩展，支持搜索、快速导航、书签、壁纸、莫奈动态取色、时钟语录与 WebDAV 同步。",
+    "lead": "让新标签页，成为你想要的样子",
+    "intro": "简洁、开源、本地优先。无需注册账号，所有数据只保存在你的浏览器里。",
     "primaryCta": "安装扩展",
-    "secondaryCta": "源码",
-    "previewAlt": "柠檬起始页主页预览",
-    "featuresTitle": "✨功能",
-    "featuresIntro": "抛弃花里胡哨的工具，把基础功能做好才是好",
-    "featureRows": [
-      {
-        "title": "搜索",
-        "text": "支持 Bing、Google、百度、DuckDuckGo、Yandex、自定义搜索引擎、搜索建议和本地搜索历史。"
+    "onlineCta": "在线版",
+    "secondaryCta": "查看源码",
+    "scrollCue": "向下浏览界面预览",
+    "showcaseTitle": "一眼清透，随壁纸而生",
+    "showcaseIntro": "换一张喜欢的壁纸，时钟、搜索框与控件色彩会自动随之呼应。莫奈取色可随时开启或关闭，在标准网格与极简 Dock 之间自由切换。",
+    "preview": {
+      "searchPlaceholder": "搜索",
+      "sceneControlLabel": "切换预览界面",
+      "wallpaperControlLabel": "切换预览壁纸",
+      "monetToggle": "莫奈取色",
+      "on": "开",
+      "off": "关",
+      "scenes": {
+        "home": "标准主页",
+        "dock": "Dock 与大时钟",
+        "search": "搜索建议",
+        "settings": "设置面板"
       },
-      {
-        "title": "快速导航",
-        "text": "自动展示最常访问网站，也可以添加、置顶、分组、分页、拖动整理自己的链接。支持 Dock 和 Launchpad 样式。"
-      },
-      {
-        "title": "书签",
-        "text": "直接在新标签页搜索、打开、编辑、删除和拖动整理浏览器书签。"
-      },
-      {
-        "title": "壁纸与主题",
-        "text": "支持 Bing 每日一图、在线图片 API、本地图片、视频壁纸，以及从壁纸提取动态主题色。"
-      },
-      {
-        "title": "时间与文字",
-        "text": "可显示时钟、日期、秒数和农历；每日展示古诗词、语录或自定义文字。"
-      },
-      {
-        "title": "备份与同步",
-        "text": "支持设置导入导出，也可以使用浏览器账号同步。没有独立账号体系。"
+      "wallpapers": {
+        "golden-coast": "暖金海岸",
+        "alpine-dawn": "山雾微蓝",
+        "sakura-dusk": "樱霞暮云",
+        "misty-forest": "幽林晨翠"
       }
-    ],
-    "screenshotsTitle": "📸截图",
-    "previousScreenshot": "上一张截图",
-    "nextScreenshot": "下一张截图",
-    "screenshots": [
-      {
-        "label": "默认主页"
+    },
+    "featuresTitle": "把基础功能，打磨到恰到好处",
+    "features": {
+      "search": {
+        "title": "搜索，顺手且安静",
+        "lead": "多引擎自由切换。",
+        "text": "内置 Bing、Google、百度、DuckDuckGo 与 Yandex，也支持任意自定义搜索引擎。提供搜索联想、简易计算器与仅存本地的历史记录。"
       },
-      {
-        "label": "Dock 与大时钟"
+      "quickLinks": {
+        "title": "常用网站，一触即达",
+        "lead": "网格与 Dock 随心切换。",
+        "text": "自动呈现常访站点，支持置顶、分组、分页与拖拽整理，也可切换为底部悬浮 Dock 与启动台布局。"
       },
-      {
-        "label": "搜索建议"
+      "theme": {
+        "title": "莫奈取色，取自画中",
+        "lead": "源自 Material Design 3。",
+        "text": "支持 Bing 每日一图、在线图源、本地图片与视频壁纸，以及内置动态场景。可自动从壁纸提取柔和主题色，也可随时关闭恢复自选色彩。"
       },
-      {
-        "label": "设置面板"
+      "bookmarks": {
+        "title": "书签，不必层层翻找",
+        "lead": "新标签页直接管理。",
+        "text": "随时呼出书签侧边栏，即时搜索、打开、编辑、删除与拖动整理你的浏览器原生书签。"
+      },
+      "clock": {
+        "title": "时间与一言，静静相伴",
+        "lead": "细节由你定夺。",
+        "text": "自由开关时钟字重、秒数、日期与农历；下方可搭配每日古诗词、语录或写给自己的一句话。"
+      },
+      "sync": {
+        "title": "本地备份，与自控同步",
+        "lead": "没有独立账号体系。",
+        "text": "支持随时导入导出本地配置文件，也支持连接自己的 WebDAV 存储并开启客户端加密同步，数据去向完全透明。"
       }
-    ],
-    "privacyTitle": "关于数据",
-    "privacyText": "无需注册账号，无需连接服务器，所有扩展数据都保存在你的浏览器里。没有需要登录才能使用的功能，所有联网功能均可关闭。一切按如你所想。",
+    },
+    "privacyTitle": "你的数据，只留在你的设备里",
+    "privacyText": "无需注册账号，不连接开发者后台服务器，没有需要登录才能解锁的功能。搜索建议、在线壁纸等联网能力均可单独关闭，一切如你所想。",
     "privacyLink": "阅读隐私政策",
     "termsLink": "服务条款",
-    "installTitle": "⬇️安装",
-    "installText": "你也可以从 GitHub Release 下载 zip 包。",
+    "installTitle": "选择你的浏览器安装",
+    "installText": "上架各大主流浏览器官方扩展商店，也可从 GitHub Releases 直接获取离线安装包。",
+    "storeVersions": {
+      "chrome": "Chrome 125 及更高版本",
+      "edge": "Edge 125 及更高版本",
+      "firefox": "Firefox 147 及更高版本",
+      "github": "离线 zip 安装包"
+    },
+    "compatNote": "扩展仅针对桌面端浏览器测试与上架。Firefox Mobile、Edge Mobile 无法取代原生新标签页，其他基于 Chromium 的移动端浏览器未经测试，故不保证移动端兼容性。",
+    "onlineNote": "无需安装扩展，也可直接使用",
     "footerNote": "个人开源项目，使用 AGPL-3.0 许可。"
   },
   "tos": "服务条款",

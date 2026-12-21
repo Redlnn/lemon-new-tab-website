@@ -22,45 +22,53 @@ useHead({ title: computed(() => t('title.notfound')) })
 <style scoped>
 .not-found {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
   min-height: 100dvh;
   padding: 80px 24px;
   text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .not-found__code {
   margin: 0;
-  font-size: clamp(72px, 18vw, 180px);
-  font-weight: 760;
-  line-height: 0.85;
+  font-size: clamp(72px, 16vw, 156px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
   color: var(--color-accent);
 }
 
 .not-found h1 {
-  margin: 28px 0 0;
-  font-size: clamp(22px, 4vw, 34px);
+  margin: 24px 0 0;
+  font-size: clamp(22px, 3.6vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
 .not-found__back {
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 26px;
   margin-top: 28px;
-  font-size: 14px;
-  font-weight: 650;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1d1d1f;
   cursor: pointer;
   background: var(--color-accent);
-  border: 1px solid color-mix(in srgb, var(--color-accent-strong) 34%, transparent);
-  border-radius: var(--radius-sm);
+  border: 0;
+  border-radius: 999px;
   transition:
-    transform 160ms ease,
-    box-shadow 160ms ease;
+    background-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .not-found__back:hover {
-  box-shadow: 0 10px 26px rgb(245 184 0 / 0.22);
-  transform: translateY(-1px);
+  background: var(--color-accent-hover);
+  box-shadow: 0 12px 26px -10px rgb(245 184 0 / 0.45);
+  transform: scale(1.015);
 }
 </style>

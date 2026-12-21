@@ -10,70 +10,95 @@
     "privacyDescription": "Read the Lemon New Tab privacy policy covering local data storage, browser permissions, online features, third-party services, and user choices."
   },
   "nav": {
+    "brand": "Lemon New Tab",
     "primary": "Primary navigation",
+    "overview": "Overview",
     "features": "Features",
+    "privacy": "Privacy",
+    "install": "Install",
+    "cta": "Install",
     "switchLang": "Switch language",
-    "toggleTheme": "Toggle color theme"
+    "toggleTheme": "Toggle color theme",
+    "backToTop": "Back to top"
   },
   "home": {
     "title": "Lemon New Tab",
-    "description": "Lemon New Tab is a local-first open-source browser extension with search, quick links, bookmarks, wallpapers, dynamic themes, clock, quotes, import/export, and browser sync.",
-    "lead": "A new tab page arranged for daily use.",
-    "intro": "This is a browser extension for keeping search, favorite sites, bookmarks, wallpapers, and the clock on the page you open most often. Most settings stay in the browser, and there is no separate account to create.",
-    "primaryCta": "Install",
-    "secondaryCta": "Source code",
-    "previewAlt": "Lemon New Tab homepage preview",
-    "featuresTitle": "✨Features",
-    "featuresIntro": "Skip flashy tools and focus on the essentials — doing the basics well is what matters.",
-    "featureRows": [
-      {
-        "title": "Search",
-        "text": "Use Bing, Google, Baidu, DuckDuckGo, Yandex, custom engines, suggestions, and local search history."
+    "description": "Lemon New Tab is a local-first open-source browser extension with search, quick links, bookmarks, wallpapers, Monet dynamic themes, clock, quotes, and WebDAV sync.",
+    "lead": "Make your new tab truly yours",
+    "intro": "Simple, open source, and local-first. No account to create — your settings and data stay in your browser.",
+    "primaryCta": "Install Extension",
+    "onlineCta": "Web Version",
+    "secondaryCta": "Source Code",
+    "scrollCue": "Scroll to interactive preview",
+    "showcaseTitle": "Clear at a glance, alive with color",
+    "showcaseIntro": "Switch wallpapers to watch the clock, search bar, and surfaces harmonize through Material Design 3 Monet extraction — or toggle it off anytime.",
+    "preview": {
+      "searchPlaceholder": "Search",
+      "sceneControlLabel": "Switch preview view",
+      "wallpaperControlLabel": "Switch preview wallpaper",
+      "monetToggle": "Monet Color",
+      "on": "On",
+      "off": "Off",
+      "scenes": {
+        "home": "Standard",
+        "dock": "Dock & Clock",
+        "search": "Search",
+        "settings": "Settings"
       },
-      {
-        "title": "Quick Links",
-        "text": "Show most-visited sites, or add, pin, group, page, drag, and arrange your own links. Dock and Launchpad layouts are available."
-      },
-      {
-        "title": "Bookmarks",
-        "text": "Search, open, edit, delete, and rearrange browser bookmarks directly from the new tab page."
-      },
-      {
-        "title": "Wallpapers and Themes",
-        "text": "Use Bing daily images, online image APIs, local images, video wallpapers, and dynamic color extracted from wallpapers."
-      },
-      {
-        "title": "Time and Text",
-        "text": "Display clock, date, seconds, lunar calendar, daily poems, quotes, or your own custom lines."
-      },
-      {
-        "title": "Backup and Sync",
-        "text": "Import/export settings, or use browser-account sync. There is no separate account system."
+      "wallpapers": {
+        "golden-coast": "Golden Coast",
+        "alpine-dawn": "Alpine Dawn",
+        "sakura-dusk": "Sakura Dusk",
+        "misty-forest": "Misty Forest"
       }
-    ],
-    "screenshotsTitle": "📸Screenshots",
-    "previousScreenshot": "Previous screenshot",
-    "nextScreenshot": "Next screenshot",
-    "screenshots": [
-      {
-        "label": "Standard homepage"
+    },
+    "featuresTitle": "The daily essentials, thoughtfully refined",
+    "features": {
+      "search": {
+        "title": "Search, swift and quiet",
+        "lead": "Every engine at your fingertips.",
+        "text": "Built-in support for Bing, Google, Baidu, DuckDuckGo, Yandex, and custom search URLs, with live suggestions, quick calculator, and local-only history."
       },
-      {
-        "label": "Dock and large clock"
+      "quickLinks": {
+        "title": "Frequent sites, one click away",
+        "lead": "Grid or Dock, your choice.",
+        "text": "Show most-visited sites or pin, group, paginate, and drag to organize your own links. Switch effortlessly to a floating Dock and Launchpad."
       },
-      {
-        "label": "Search suggestions"
+      "theme": {
+        "title": "Monet color, drawn from your wallpaper",
+        "lead": "Powered by Material Design 3.",
+        "text": "Choose Bing daily images, online APIs, local photos or videos, or live scenes. Automatically extract matching themes — or switch it off anytime."
       },
-      {
-        "label": "Settings panel"
+      "bookmarks": {
+        "title": "Bookmarks, right where you start",
+        "lead": "No nested browser menus.",
+        "text": "Open the bookmark drawer from your new tab to search, launch, edit, delete, and organize your native browser bookmarks directly."
+      },
+      "clock": {
+        "title": "Time and words, softly present",
+        "lead": "Styled to match your calm.",
+        "text": "Customize clock size, weight, seconds, date, and lunar calendar, paired with daily poetry, quotes, or your own custom lines."
+      },
+      "sync": {
+        "title": "Local backup, sync on your terms",
+        "lead": "No separate account required.",
+        "text": "Export and import settings files locally anytime, or connect your own WebDAV storage with optional client-side encryption."
       }
-    ],
-    "privacyTitle": "About data",
-    "privacyText": "Settings, quick links, wallpapers, and similar data mainly stay in your browser. There is no developer-operated backend for receiving personal data; search suggestions, wallpaper APIs, and browser sync follow your settings and browser permissions.",
+    },
+    "privacyTitle": "Your data stays on your device",
+    "privacyText": "No account registration, no developer-operated backend, and no features locked behind sign-in. Search suggestions, online wallpapers, and other network features can each be turned off.",
     "privacyLink": "Read Privacy Policy",
     "termsLink": "Terms of Service",
-    "installTitle": "⬇️Install",
-    "installText": "You can also download a build from GitHub Releases.",
+    "installTitle": "Install for your browser",
+    "installText": "Available on major browser extension stores, or download an offline package directly from GitHub Releases.",
+    "storeVersions": {
+      "chrome": "Chrome 125 and above",
+      "edge": "Edge 125 and above",
+      "firefox": "Firefox 147 and above",
+      "github": "Offline zip build"
+    },
+    "compatNote": "Tested and published for desktop browsers only. Firefox Mobile and Edge Mobile cannot replace the native new tab page, and other Chromium-based mobile browsers are untested.",
+    "onlineNote": "Prefer not to install an extension? Try the",
     "footerNote": "Personal open-source project, licensed under AGPL-3.0."
   },
   "tos": "Terms",
