@@ -1,14 +1,22 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
 
+import BackToTop from '@/components/BackToTop.vue'
 import GlobalNav from '@/components/GlobalNav.vue'
 
 const route = useRoute()
 const showNavBg = ref(false)
 
 function handleScroll() {
-  showNavBg.value = window.scrollY > (route.path.endsWith('/') ? 24 : 0)
+  showNavBg.value = window.scrollY > (route.path.endsWith('/') ? 12 : 0)
 }
+
+watch(
+  () => route.path,
+  () => {
+    if (typeof window !== 'undefined') handleScroll()
+  },
+)
 
 onMounted(() => {
   handleScroll()
@@ -21,6 +29,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <global-nav :showBg="showNavBg" />
+  <global-nav v-if="route.path !== '/'" :showBg="showNavBg" />
   <router-view />
+  <back-to-top v-if="route.path !== '/'" />
 </template>
