@@ -50,7 +50,7 @@ export async function initI18n(lang: string = 'en') {
 
   changeDocument()
 
-  i18next.off('languageChanged')
+  i18next.off('languageChanged', changeDocument)
   i18next.on('languageChanged', changeDocument)
 }
 
